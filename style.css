@@ -1,46 +1,169 @@
-/* Sets the crimson accent that every red rule below references through var(--red). */
+@font-face {
+  font-family: 'Mozugushi';
+  src: url('fonts/mozugushi.ttf') format('truetype');
+  font-display: swap;
+}
 :root { --red: #ff1f4b; }
-/* Removes default browser margins so the .stage flex centering fills the true viewport. */
 * { margin: 0; padding: 0; box-sizing: border-box; }
-/* Makes the body a full-viewport flex centering box and sets the dark base the bleed wash overlays. */
-body { min-height: 100vh; display: flex; align-items: center; justify-content: center; background: #080305; overflow: hidden; font-family: Georgia, serif; }
-/* Positions the wash behind the stage and stretches it across the viewport so it can bleed downward. */
-.bleed { position: fixed; inset: 0; z-index: 0; pointer-events: none; background: radial-gradient(120% 80% at 50% 0%, var(--red), rgba(120, 0, 24, .35) 38%, transparent 70%); transform-origin: 50% 0; animation: bleedDown 3.6s ease-in-out infinite; }
-/* Defines the bleed cycle: the red seeps down from the top, holds, then retracts like ink soaking back. */
-@keyframes bleedDown { 0%, 100% { transform: scaleY(0); opacity: 0; } 35%, 55% { transform: scaleY(1); opacity: .9; } 80% { transform: scaleY(1); opacity: 0; } }
-/* Lifts the stage above the fixed wash so the letters and face paint over the red gradient. */
-.stage { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: clamp(18px, 4vh, 40px); padding: 24px; }
-/* Sets the headline as a row of spans whose font size scales with the viewport width. */
-.love { display: flex; font-size: clamp(3rem, 13vw, 10rem); line-height: 1; letter-spacing: .01em; user-select: none; }
-/* Styles every letter span with the red color, the glow, and the transition used on hover. */
-.love span { display: inline-block; color: #fff3f5; text-shadow: 0 0 18px rgba(255, 31, 75, .65), 0 0 42px rgba(255, 31, 75, .35); animation: jiggle 1.5s ease-in-out infinite; animation-delay: calc(var(--i) * -0.13s); transition: transform .35s cubic-bezier(.3, 1.4, .5, 1), color .35s, text-shadow .35s; }
-/* Alternates each letter's resting tilt by its position so the row never bounces in phase. */
+body {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  font-family: 'Roboto', system-ui, sans-serif;
+  background: linear-gradient(150deg, #1b0010, #4a0024 28%, #ff1f4b 55%, #5b0026 78%, #12000a);
+  background-size: 240% 240%;
+  animation: gradShift 14s ease-in-out infinite alternate;
+}
+@keyframes gradShift {
+  from { background-position: 0% 0%; }
+  to { background-position: 100% 100%; }
+}
+
+.bg-stream {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  display: flex;
+  justify-content: space-between;
+  gap: 2vw;
+  padding: 0 2vw;
+  pointer-events: none;
+  overflow: hidden;
+}
+.bg-col {
+  flex: 1;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 88%, transparent);
+  mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 88%, transparent);
+}
+.bg-run {
+  display: flex;
+  flex-direction: column;
+  font-family: 'Mozugushi', serif;
+  font-size: clamp(2.6rem, 7.5vw, 6.5rem);
+  line-height: 1.05;
+  color: rgba(255, 240, 244, .3);
+  text-shadow: 0 0 22px rgba(255, 31, 75, .35);
+  animation: runDown 38s linear infinite;
+  will-change: transform;
+}
+.bg-run span {
+  display: block;
+  width: 11em;
+  word-break: break-word;
+  padding-bottom: 1.2em;
+}
+.c1 .bg-run { animation-duration: 44s; }
+.c2 .bg-run { animation-duration: 31s; animation-delay: -12s; color: rgba(255, 210, 220, .24); }
+.c3 .bg-run { animation-duration: 52s; animation-delay: -27s; }
+.c4 .bg-run { animation-duration: 36s; animation-delay: -8s; color: rgba(255, 220, 228, .27); }
+.c5 .bg-run { animation-duration: 47s; animation-delay: -19s; }
+@keyframes runDown {
+  from { transform: translateY(-50%); }
+  to { transform: translateY(0); }
+}
+
+.bleed {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(120% 80% at 50% 0%, rgba(255, 31, 75, .55), rgba(120, 0, 24, .2) 38%, transparent 70%);
+  transform-origin: 50% 0;
+  animation: bleedDown 3.6s ease-in-out infinite;
+}
+@keyframes bleedDown {
+  0%, 100% { transform: scaleY(0); opacity: 0; }
+  35%, 55% { transform: scaleY(1); opacity: .9; }
+  80% { transform: scaleY(1); opacity: 0; }
+}
+
+.stage {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(18px, 4vh, 40px);
+  padding: 24px;
+}
+.love {
+  display: flex;
+  font-family: 'Roboto', system-ui, sans-serif;
+  font-weight: 500;
+  font-size: clamp(3rem, 13vw, 10rem);
+  line-height: 1;
+  letter-spacing: .01em;
+  user-select: none;
+}
+.love span {
+  display: inline-block;
+  color: #fff6f8;
+  text-shadow: 0 4px 18px rgba(40, 0, 12, .55), 0 0 22px rgba(255, 31, 75, .55);
+  animation: jiggle 1.5s ease-in-out infinite;
+  animation-delay: calc(var(--i) * -0.13s);
+  transition: transform .35s cubic-bezier(.3, 1.4, .5, 1), color .35s, text-shadow .35s;
+}
 .love span:nth-child(odd) { --tilt: -7deg; }
-/* Gives even letters the opposite resting tilt so neighbors lean against each other. */
 .love span:nth-child(even) { --tilt: 7deg; }
-/* Hides the word-gap spans visually while keeping their --i index in the animation-delay calculation. */
 .love .gap { color: transparent; text-shadow: none; animation: none; }
-/* Defines the jiggle: each span lifts, tilts to its --tilt, and returns while the negative delay keeps letters out of sync. */
-@keyframes jiggle { 0%, 100% { transform: translateY(0) rotate(0deg); } 25% { transform: translateY(-14%) rotate(var(--tilt)) scale(1.06); } 50% { transform: translateY(0) rotate(0deg) scale(.98); } 75% { transform: translateY(8%) rotate(calc(var(--tilt) * -.6)); } }
-/* Adds the hover reaction that the span transition animates toward. */
-.love span:not(.gap):hover { color: var(--red); text-shadow: 0 0 26px var(--red), 0 0 60px rgba(255, 31, 75, .6); transform: translateY(-12%) scale(1.22) rotate(0deg); }
-/* Starts the CSS-only smiley disc with a yellow radial gradient and positions the eyes and mouth relative to it. */
-.face { position: relative; width: clamp(150px, 34vw, 260px); aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #ffe066, #ffc21a 55%, #e09600 100%); box-shadow: 0 0 40px rgba(255, 194, 26, .35), inset 0 -10px 24px rgba(140, 80, 0, .35); animation: faceBob 2.2s ease-in-out infinite; transition: transform .4s cubic-bezier(.3, 1.5, .5, 1); }
-/* Defines the shared eye rule: dark circles placed on top of the yellow disc. */
-.eye { position: absolute; top: 30%; width: 12%; height: 16%; background: #1a0a0a; border-radius: 50%; animation: blink 4.2s infinite; }
-/* Pushes the left eye to the left side of the disc. */
+@keyframes jiggle {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  25% { transform: translateY(-14%) rotate(var(--tilt)) scale(1.06); }
+  50% { transform: translateY(0) rotate(0deg) scale(.98); }
+  75% { transform: translateY(8%) rotate(calc(var(--tilt) * -.6)); }
+}
+.love span:not(.gap):hover {
+  color: var(--red);
+  text-shadow: 0 0 26px var(--red), 0 0 60px rgba(255, 31, 75, .6);
+  transform: translateY(-12%) scale(1.22) rotate(0deg);
+}
+.face {
+  position: relative;
+  width: clamp(150px, 34vw, 260px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #ffe066, #ffc21a 55%, #e09600 100%);
+  box-shadow: 0 0 40px rgba(255, 194, 26, .35), inset 0 -10px 24px rgba(140, 80, 0, .35);
+  animation: faceBob 2.2s ease-in-out infinite;
+  transition: transform .4s cubic-bezier(.3, 1.5, .5, 1);
+}
+.eye {
+  position: absolute;
+  top: 30%;
+  width: 12%;
+  height: 16%;
+  background: #1a0a0a;
+  border-radius: 50%;
+  animation: blink 4.2s infinite;
+}
 .eye-l { left: 28%; }
-/* Pushes the right eye to the matching spot on the right side. */
 .eye-r { right: 28%; animation-delay: .06s; }
-/* Curves the mouth with a bottom-only border radius into a smile below the eyes. */
-.mouth { position: absolute; left: 50%; top: 48%; width: 54%; height: 30%; transform: translateX(-50%); border: clamp(7px, 1.5vw, 12px) solid #1a0a0a; border-top: 0; border-radius: 0 0 50% 50% / 0 0 100% 100%; transition: height .35s, width .35s; }
-/* Makes the smile widen and deepen when the face is hovered, using the .mouth transition above. */
+.mouth {
+  position: absolute;
+  left: 50%;
+  top: 48%;
+  width: 54%;
+  height: 30%;
+  transform: translateX(-50%);
+  border: clamp(7px, 1.5vw, 12px) solid #1a0a0a;
+  border-top: 0;
+  border-radius: 0 0 50% 50% / 0 0 100% 100%;
+  transition: height .35s, width .35s;
+}
 .face:hover { transform: scale(1.06) rotate(2deg); }
-/* Explains the target state that the hovered face tells the nested mouth to transition to. */
 .face:hover .mouth { width: 62%; height: 36%; }
-/* Defines the face bob: the whole disc rises and falls gently in sync with the letters. */
-@keyframes faceBob { 0%, 100% { transform: translateY(0) rotate(0deg); } 50% { transform: translateY(-4%) rotate(-1.5deg); } }
-/* Defines the blink: the eyes squash shut for a moment near the end of each 4.2s cycle. */
-@keyframes blink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(.08); } }
-/* Respects reduced-motion preferences by stopping every animation and transition on the page. */
-@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+@keyframes faceBob {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-4%) rotate(-1.5deg); }
+}
+@keyframes blink {
+  0%, 92%, 100% { transform: scaleY(1); }
+  95% { transform: scaleY(.08); }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
