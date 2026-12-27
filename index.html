@@ -1,54 +1,55 @@
-<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate, max-age=0">
-<meta http-equiv="Pragma" content="no-cache">
-<meta http-equiv="Expires" content="0">
-<title>I love you</title>
-<link rel="stylesheet" href="style.css?v=0">
-</head>
-<body>
-<div class="ptr" id="ptr" aria-hidden="true"><span class="ptr-ring"></span></div>
-<div class="bg-stream" aria-hidden="true">
-<div class="lane l1"><div class="bg-run half"><span>I love you</span><span>I love you</span><span>I love you</span><span>I love you</span><span>I love you</span><span>I love you</span><span>I love you</span><span>I love you</span><span>I love you</span><span>I love you</span></div><div class="bg-run half"><span>I love you</span><span>I love you</span><span>I love you</span><span>I love you</span><span>I love you</span><span>I love you</span><span>I love you</span><span>I love you</span><span>I love you</span><span>I love you</span></div></div>
-<div class="lane l2"><div class="bg-run half"><span>I love you</span><span>I love you</span><span>I love you</span><span>I love you</span><span>I love you</span><span>I love you</span><span>I love you</span><span>I love you</span><span>I love you</span><span>I love you</span></div><div class="bg-run half"><span>I love you</span><span>I love you</span><span>I love you</span><span>I love you</span><span>I love you</span><span>I love you</span><span>I love you</span><span>I love you</span><span>I love you</span><span>I love you</span></div></div>
-<div class="lane l3"><div class="bg-run half"><span>I love you</span><span>I love you</span><span>I love you</span><span>I love you</span><span>I love you</span><span>I love you</span><span>I love you</span><span>I love you</span><span>I love you</span><span>I love you</span></div><div class="bg-run half"><span>I love you</span><span>I love you</span><span>I love you</span><span>I love you</span><span>I love you</span><span>I love you</span><span>I love you</span><span>I love you</span><span>I love you</span><span>I love you</span></div></div>
-</div>
-<div class="bleed"></div>
-<main class="stage">
-  <h1 class="love" aria-label="I love you">
-    <span style="--i:0">I</span>
-    <span class="gap" style="--i:1">&nbsp;</span>
-    <span style="--i:2">l</span>
-    <span style="--i:3">o</span>
-    <span style="--i:4">v</span>
-    <span style="--i:5">e</span>
-    <span class="gap" style="--i:6">&nbsp;</span>
-    <span style="--i:7">y</span>
-    <span style="--i:8">o</span>
-    <span style="--i:9">u</span>
-  </h1>
-  <div class="face" aria-hidden="true">
-    <span class="eye eye-l"></span>
-    <span class="eye eye-r"></span>
-    <span class="mouth"></span>
-  </div>
-</main>
-<script src="js/ptr.js?v=0" defer></script>
+<!doctype html>  <!-- Declares this file as an HTML5 document so the browser uses standards mode. -->
+<html lang="en">  <!-- Root element of the page; lang="en" tells browsers and screen readers the content is English. -->
+<head>  <!-- Opens the head section, which holds metadata and links that are not drawn on the page. -->
+<meta charset="utf-8">  <!-- Sets UTF-8 text encoding so the letters and symbols render correctly. -->
+<meta name="viewport" content="width=device-width, initial-scale=1">  <!-- Tells mobile browsers to size the page to the device width instead of zooming out. -->
+<meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate, max-age=0">  <!-- Asks the browser not to cache this page (HTTP/1.1 cache control). -->
+<meta http-equiv="Pragma" content="no-cache">  <!-- Older no-cache instruction kept for legacy browsers. -->
+<meta http-equiv="Expires" content="0">  <!-- Marks the response as already expired so it is refetched. -->
+<title>I love you</title>  <!-- Sets the browser tab title to "I love you". -->
+<link rel="stylesheet" href="style.css?v=0">  <!-- Loads style.css; the ?v=0 query string changes the URL so cached CSS is bypassed. -->
+</head>  <!-- Closes the head and ends the metadata section. -->
+<body>  <!-- Opens the body, where all visible elements live; its look comes from style.css. -->
+<div class="ptr" id="ptr" aria-hidden="true"><span class="ptr-ring"></span></div>  <!-- Creates the hidden pull-to-refresh ring container that ptr.js moves and shows; aria-hidden hides it from screen readers. -->
+<div class="bg-stream" aria-hidden="true">  <!-- Starts the fixed background layer holding the three scrolling text lanes; aria-hidden marks it purely decorative. -->
+<div class="lane l1"><div class="bg-run half"><span>I love you</span><span>I love you</span><span>I love you</span><span>I love you</span><span>I love you</span><span>I love you</span><span>I love you</span><span>I love you</span><span>I love you</span><span>I love you</span></div><div class="bg-run half"><span>I love you</span><span>I love you</span><span>I love you</span><span>I love you</span><span>I love you</span><span>I love you</span><span>I love you</span><span>I love you</span><span>I love you</span><span>I love you</span></div></div>  <!-- Lane 1: two identical .bg-run halves stacked so runDown can loop seamlessly while style.css sets its speed. -->
+<div class="lane l2"><div class="bg-run half"><span>I love you</span><span>I love you</span><span>I love you</span><span>I love you</span><span>I love you</span><span>I love you</span><span>I love you</span><span>I love you</span><span>I love you</span><span>I love you</span></div><div class="bg-run half"><span>I love you</span><span>I love you</span><span>I love you</span><span>I love you</span><span>I love you</span><span>I love you</span><span>I love you</span><span>I love you</span><span>I love you</span><span>I love you</span></div></div>  <!-- Lane 2: another pair of matching halves for a faster, dimmer middle lane. -->
+<div class="lane l3"><div class="bg-run half"><span>I love you</span><span>I love you</span><span>I love you</span><span>I love you</span><span>I love you</span><span>I love you</span><span>I love you</span><span>I love you</span><span>I love you</span><span>I love you</span></div><div class="bg-run half"><span>I love you</span><span>I love you</span><span>I love you</span><span>I love you</span><span>I love you</span><span>I love you</span><span>I love you</span><span>I love you</span><span>I love you</span><span>I love you</span></div></div>  <!-- Lane 3: a third pair of matching halves for the slowest, largest background lane. -->
+</div>  <!-- Closes the .bg-stream background wrapper. -->
+<div class="bleed"></div>  <!-- Empty element that style.css turns into the pulsing red gradient "bleed" overlay. -->
+<main class="stage">  <!-- Opens the centered main content area that stacks above both background layers via z-index. -->
+  <h1 class="love" aria-label="I love you">  <!-- The page headline; aria-label gives assistive tech the whole phrase instead of ten separate letters. -->
+    <span style="--i:0">I</span>  <!-- First letter, wrapped in its own span so CSS can animate it and offset it with --i:0. -->
+    <span class="gap" style="--i:1">&nbsp;</span>  <!-- Non-breaking space styled as an invisible gap and given animation index 1. -->
+    <span style="--i:2">l</span>  <!-- The letter "l" with animation index 2. -->
+    <span style="--i:3">o</span>  <!-- The letter "o" with animation index 3. -->
+    <span style="--i:4">v</span>  <!-- The letter "v" with animation index 4. -->
+    <span style="--i:5">e</span>  <!-- The letter "e" with animation index 5. -->
+    <span class="gap" style="--i:6">&nbsp;</span>  <!-- Second invisible space with animation index 6. -->
+    <span style="--i:7">y</span>  <!-- The letter "y" with animation index 7. -->
+    <span style="--i:8">o</span>  <!-- The letter "o" with animation index 8. -->
+    <span style="--i:9">u</span>  <!-- The letter "u" with animation index 9. -->
+  </h1>  <!-- Closes the headline element. -->
+  <div class="face" aria-hidden="true">  <!-- Starts the decorative golden face; aria-hidden keeps it out of the accessibility tree. -->
+    <span class="eye eye-l"></span>  <!-- Left eye element, positioned by the .eye and .eye-l rules in style.css. -->
+    <span class="eye eye-r"></span>  <!-- Right eye element; .eye-r shifts it right and adds a tiny blink delay. -->
+    <span class="mouth"></span>  <!-- Mouth element styled as a half-circle border that widens when the face is hovered. -->
+  </div>  <!-- Closes the face container. -->
+</main>  <!-- Closes the main content area. -->
+<script src="js/ptr.js?v=0" defer></script>  <!-- Loads ptr.js after the HTML is parsed (defer); ?v=0 bypasses cached copies of the script. -->
+<!-- Opens the inline script that registers the service worker. -->
 <script>
-(function () {
-  if (!('serviceWorker' in navigator)) return;
-  navigator.serviceWorker.register('sw.js?v=0', { updateViaCache: 'none' }).then(function (reg) {
-    reg.update();
-  }).catch(function () {});
-  if (navigator.serviceWorker.controller) {
-    navigator.serviceWorker.addEventListener('message', function (e) {
-      if (e.data === 'nuked') location.reload();
-    });
-  }
-})();
-</script>
-</body>
-</html>
+(function () {  // Starts an immediately-invoked function expression (IIFE) to keep these variables private.
+  if (!('serviceWorker' in navigator)) return;  // Stops early if the browser does not support service workers.
+  navigator.serviceWorker.register('sw.js?v=0', { updateViaCache: 'none' }).then(function (reg) {  // Registers sw.js as the service worker with update caching disabled and begins a promise chain.
+    reg.update();  // Asks the browser to check for a newer service worker immediately.
+  }).catch(function () {});  // Catches any registration error silently so the page still works without the worker.
+  if (navigator.serviceWorker.controller) {  // Checks whether a service worker is already controlling this page.
+    navigator.serviceWorker.addEventListener('message', function (e) {  // Adds a listener for messages sent by the service worker.
+      if (e.data === 'nuked') location.reload();  // Reloads the page when the worker reports that old caches were wiped ("nuked").
+    });  // Closes the message listener handler.
+  }  // Closes the controller if-block.
+})();  // Calls the IIFE immediately.
+</script>  <!-- Closes the inline script element. -->
+</body>  <!-- Closes the body element. -->
+</html>  <!-- Closes the HTML document. -->

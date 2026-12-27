@@ -1,48 +1,48 @@
-(function () {
-  var ptr = document.getElementById('ptr');
-  if (!ptr) return;
-  var startY = 0, pulling = false, dist = 0, busy = false;
-  var LIMIT = 110;
+(function () {  // Starts an immediately-invoked function so the gesture code stays out of the global scope.
+  var ptr = document.getElementById('ptr');  // Finds the pull indicator element by its id so the script can move it.
+  if (!ptr) return;  // Exits early if the indicator element is missing.
+  var startY = 0, pulling = false, dist = 0, busy = false;  // Declares the gesture state: start touch Y, pulling flag, pull distance, and busy lock.
+  var LIMIT = 110;  // Sets the pull distance needed to trigger a reload to 110 pixels.
 
-  document.addEventListener('touchstart', function (e) {
-    if (busy || e.touches.length !== 1 || window.scrollY > 0) return;
-    startY = e.touches[0].clientY;
-    pulling = true;
-    dist = 0;
-  }, { passive: true });
+  document.addEventListener('touchstart', function (e) {  // Listens for a finger touching the screen.
+    if (busy || e.touches.length !== 1 || window.scrollY > 0) return;  // Ignores the touch if busy, not exactly one finger, or the page is scrolled down.
+    startY = e.touches[0].clientY;  // Records where the single finger started vertically.
+    pulling = true;  // Marks that a pull gesture has begun.
+    dist = 0;  // Resets the tracked pull distance to zero.
+  }, { passive: true });  // Registers the touchstart listener as passive so scrolling stays smooth.
 
-  document.addEventListener('touchmove', function (e) {
-    if (!pulling || busy || e.touches.length !== 1) return;
-    var dy = e.touches[0].clientY - startY;
-    if (dy <= 0) {
-      dist = 0;
-      ptr.style.setProperty('--p', '0');
-      return;
-    }
-    if (e.cancelable) e.preventDefault();
-    dist = Math.min(LIMIT * 1.25, dy * 0.55);
-    var p = Math.min(1, dist / LIMIT);
-    ptr.style.setProperty('--p', p.toFixed(3));
-    ptr.classList.add('visible');
-    ptr.style.transform = 'translate(-50%, ' + (dist - 44).toFixed(1) + 'px) rotate(' + (p * 200).toFixed(0) + 'deg)';
-  }, { passive: false });
+  document.addEventListener('touchmove', function (e) {  // Listens for finger movement during the touch.
+    if (!pulling || busy || e.touches.length !== 1) return;  // Stops if not pulling, already busy, or the touch is no longer single-fingered.
+    var dy = e.touches[0].clientY - startY;  // Calculates how far the finger has moved down since touchstart.
+    if (dy <= 0) {  // Checks whether the movement is downward (positive).
+      dist = 0;  // Resets the distance when the finger moves up.
+      ptr.style.setProperty('--p', '0');  // Resets the --p custom property to zero so the ring hides its progress.
+      return;  // Stops handling this move event after the reset.
+    }  // Closes the upward-movement branch.
+    if (e.cancelable) e.preventDefault();  // Prevents the browser's native pull-to-refresh when possible.
+    dist = Math.min(LIMIT * 1.25, dy * 0.55);  // Converts finger distance to displayed pull distance, capped at 125% of the limit.
+    var p = Math.min(1, dist / LIMIT);  // Normalizes the pull to a 0–1 progress value.
+    ptr.style.setProperty('--p', p.toFixed(3));  // Writes progress into the CSS --p variable, rounded to 3 decimals.
+    ptr.classList.add('visible');  // Adds the .visible class so CSS reveals the ring.
+    ptr.style.transform = 'translate(-50%, ' + (dist - 44).toFixed(1) + 'px) rotate(' + (p * 200).toFixed(0) + 'deg)';  // Moves the ring down with the pull and rotates it by up to 200 degrees.
+  }, { passive: false });  // Registers the move listener as non-passive because it calls preventDefault.
 
-  function release() {
-    if (!pulling) return;
-    pulling = false;
-    var p = dist / LIMIT;
-    if (p >= 1) {
-      busy = true;
-      ptr.classList.add('spin');
-      ptr.style.transform = 'translate(-50%, 46px)';
-      setTimeout(function () { location.reload(); }, 420);
-    } else {
-      ptr.classList.remove('visible');
-      ptr.style.transform = 'translate(-50%, -44px) rotate(0deg)';
-      dist = 0;
-    }
-  }
+  function release() {  // Starts the release handler function shared by touchend and touchcancel.
+    if (!pulling) return;  // Returns early if no pull gesture is active.
+    pulling = false;  // Clears the pulling flag.
+    var p = dist / LIMIT;  // Computes the final 0–1 progress from the distance pulled.
+    if (p >= 1) {  // Checks whether the pull reached the full 100% trigger threshold.
+      busy = true;  // Locks further gestures while the reload is pending.
+      ptr.classList.add('spin');  // Adds the .spin class so the ring starts spinning.
+      ptr.style.transform = 'translate(-50%, 46px)';  // Locks the ring at its fully pulled-down position.
+      setTimeout(function () { location.reload(); }, 420);  // Reloads the page after 420ms so the spin is visible.
+    } else {  // Starts the else branch for an incomplete pull.
+      ptr.classList.remove('visible');  // Hides the indicator by removing .visible.
+      ptr.style.transform = 'translate(-50%, -44px) rotate(0deg)';  // Snaps the ring back to its off-screen resting transform.
+      dist = 0;  // Resets the stored pull distance.
+    }  // Closes the incomplete-pull branch.
+  }  // Closes the release function.
 
-  document.addEventListener('touchend', release, { passive: true });
-  document.addEventListener('touchcancel', release, { passive: true });
-})();
+  document.addEventListener('touchend', release, { passive: true });  // Calls release when the finger lifts.
+  document.addEventListener('touchcancel', release, { passive: true });  // Calls release when the touch is cancelled by the system.
+})();  // Immediately invokes the outer function to run the script.
