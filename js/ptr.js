@@ -1,3 +1,20 @@
+/* DEMO LEGEND — superscript numbers in this file's comments map to these terms:
+   ³³ IIFE — an immediately-invoked function expression: a function that runs as soon as it is defined.
+   ³⁷ CSS custom property — a reusable variable declared in CSS with --name and read later with var().
+   ⁶⁹ global scope — the outer JavaScript scope where variables are visible to every script running on the page.
+   ⁷⁰ DOM element — one object in the Document Object Model tree that represents an HTML tag.
+   ⁷¹ id attribute — a unique name assigned to one HTML element so scripts can find it.
+   ⁷² touchstart event — a browser event fired when a finger first touches the screen.
+   ⁷³ TouchList — the list of all fingers currently touching the screen in a touch event.
+   ⁷⁴ clientY — the vertical position of a pointer/touch relative to the top of the viewport.
+   ⁷⁵ passive listener — a listener option telling the browser the handler will not block scrolling, allowing faster scrolling.
+   ⁷⁶ preventDefault() — a JavaScript method that cancels the browser's default action for an event.
+   ⁷⁷ toFixed() — a JavaScript number method that formats a number with a fixed number of decimal places.
+   ⁷⁸ classList — the JavaScript API used to add or remove CSS classes on an element.
+   ⁷⁹ function — a named block of JavaScript code that can be called repeatedly.
+   ⁸⁰ setTimeout() — a JavaScript timer function that runs a callback after a number of milliseconds.
+   ⁸¹ location.reload() — a browser API call that reloads the current page from the server/cache.
+*/
 (function () {  // Starts an immediately-invoked function³³ so the gesture code stays out of the global scope⁶⁹.
   var ptr = document.getElementById('ptr');  // Finds the pull indicator DOM element⁷⁰ by its id⁷¹ so the script can move it.
   if (!ptr) return;  // Exits early if the indicator element is missing.

@@ -1,3 +1,21 @@
+# DEMO LEGEND — superscript numbers in this file's comments map to these terms:
+# ⁹³ workflow — a GitHub Actions automation definition stored as a YAML file in .github/workflows.
+# ⁹⁴ workflow triggers — the on: section of a workflow that says which events start it.
+# ⁹⁵ branch — a named line of development in Git; main is the default branch here.
+# ⁹⁶ workflow_dispatch — a GitHub Actions event that lets a workflow be started by hand from the Actions tab.
+# ⁹⁷ workflow permissions — YAML settings that grant the workflow's token specific repository rights.
+# ⁹⁸ OIDC token — a short-lived OpenID Connect identity token GitHub uses to prove a workflow's identity to Pages.
+# ⁹⁹ concurrency — a workflow key that limits runs sharing the same group so only one runs at a time.
+# ¹⁰⁰ job — a group of steps that run on one runner in GitHub Actions.
+# ¹⁰¹ runner — the fresh virtual machine GitHub Actions uses to run a job.
+# ¹⁰² environment — a named deployment target that can hold protection rules and secrets.
+# ¹⁰³ step — one individual task inside a GitHub Actions job.
+# ¹⁰⁴ checkout — the action that downloads the repository contents into the runner workspace.
+# ¹⁰⁵ cache-busting — changing a URL's version query so browsers fetch fresh files instead of cached ones.
+# ¹⁰⁶ .nojekyll — an empty marker file that tells GitHub Pages not to run the Jekyll site builder.
+# ¹⁰⁷ commit SHA — the unique hash identifier Git assigns to each commit.
+# ¹⁰⁸ sed — a Unix stream editor used here to find and replace text in files from a script.
+# ¹⁰⁹ artifact — a packaged set of files uploaded from a workflow run and later downloaded by another step.
 name: Deploy Demo  # Name of the YAML workflow⁹³ shown in the Actions tab.
 
 on:  # Starts the event triggers⁹⁴ that make this workflow run.

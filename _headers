@@ -1,3 +1,5 @@
+# DEMO LEGEND — superscript numbers in this file's comments map to these terms:
+# no numbered terms in this file
 # Header block for Cloudflare Pages: comments explain each line below.
 # 1) The path pattern: "/*" applies the following headers to every URL on the site.
 # 2) Cache-Control: tells browsers and CDNs never to store, cache, or reuse this response without revalidation.

@@ -1,6 +1,6 @@
 <!doctype html>  <!-- Says this file is an HTML5 document so the browser treats it as such. -->
 <!--
-DEMO LEGEND — superscript numbers in comments map to these terms:
+DEMO LEGEND — superscript numbers in this page's comments map to these terms:
 ¹ Root element — the top-level <html> element that contains every other element on the page.
 ² head section — the <head> block that holds metadata, links and the title without drawing them on the page.
 ³ UTF-8 — the character encoding standard used so letters, symbols and emoji render correctly.
@@ -31,85 +31,11 @@ DEMO LEGEND — superscript numbers in comments map to these terms:
 ²⁸ .eye — the shared CSS class rule for both eye elements.
 ²⁹ .eye-l — the CSS class rule that positions the left eye.
 ³⁰ .eye-r — the CSS class rule that positions the right eye and delays its blink.
-³¹ viewport — the visible area of the page inside the browser window; the viewport meta tag tells mobile browsers how to scale it.
-³² HTTP cache — copies of files a browser or proxy keeps so it can reuse them without downloading again.
-³³ legacy browsers — older browser versions that need fallback instructions like Pragma to behave correctly.
-³⁴ <title> element — the HTML element that sets the text shown in the browser tab.
-³⁵ <link> element — the HTML tag that loads an external resource such as a CSS stylesheet.
-³⁶ :hover — a CSS pseudo-class that applies styles only while the pointer or finger is over an element.
-³⁷ defer — a <script> attribute that delays the script until the HTML has finished parsing.
-³⁸ IIFE — an immediately-invoked function expression: a function that runs as soon as it is defined.
-³⁹ service worker — a background script that can intercept network requests and manage caches for the site.
-⁴⁰ promise chain — a chain of .then() callbacks that run in order once earlier asynchronous work finishes.
-⁴¹ @font-face — a CSS rule that defines a custom font by name and source file.
-⁴² CSS custom property — a reusable variable declared in CSS with --name and read later with var().
-⁴³ box-sizing: border-box — a sizing model where padding and border are included inside the element's width and height.
-⁴⁴ declaration block — the { ... } section of a CSS rule that contains property: value declarations.
-⁴⁵ flex container — an element with display:flex that lays out its children using the flexbox model.
-⁴⁶ linear-gradient() — a CSS function that creates a smooth color transition along a straight line.
-⁴⁷ animation property — the CSS shorthand that attaches a @keyframes animation to an element.
-⁴⁸ @keyframes — a CSS rule that defines the step-by-step positions of an animation.
-⁴⁹ mask-image — a CSS property that uses a gradient to fade parts of an element in and out.
-⁵⁰ vendor prefix — a browser-specific property name like -webkit-mask-image that older WebKit browsers require.
-⁵¹ cubic-bezier() — a CSS easing function that defines a custom speed curve for transitions and animations.
-⁵² clamp() — a CSS function that keeps a value between a minimum and maximum while scaling with a preferred value.
-⁵³ translateY — a transform function that moves an element vertically by a given distance.
-⁵⁴ rotate() — a transform function that spins an element around its origin by a given angle.
-⁵⁵ scale() — a transform function that resizes an element by a multiplier.
-⁵⁶ aspect-ratio — a CSS property that keeps width and height in a fixed ratio.
-⁵⁷ border-radius — a CSS property that rounds the corners of an element.
-⁵⁸ radial-gradient() — a CSS function that creates a circular or elliptical color gradient.
-⁵⁹ box-shadow — a CSS property that draws outer or inner shadows around an element.
-⁶⁰ @media — a CSS rule that applies styles only when conditions like screen size or user preferences match.
-⁶¹ prefers-reduced-motion — a user preference media feature that requests less animation and motion.
-⁶² position: fixed — a CSS positioning mode that anchors an element to the viewport instead of the document flow.
-⁶³ translate() — a transform function that shifts an element by horizontal and vertical offsets.
-⁶⁴ opacity — a CSS property controlling an element's transparency from 0 (invisible) to 1 (solid).
-⁶⁵ transparent — a color/state meaning fully see-through, usually the same as alpha 0.
-⁶⁶ will-change — a CSS hint telling the browser an element will animate so it can prepare a separate GPU layer.
-⁶⁷ ::after — a CSS pseudo-element that inserts generated content after an element's content.
-⁶⁸ content — a CSS property used with pseudo-elements to supply the generated text or empty string.
-⁶⁹ global scope — the outer JavaScript scope where variables are visible to every script running on the page.
-⁷⁰ DOM element — one object in the Document Object Model tree that represents an HTML tag.
-⁷¹ id attribute — a unique name assigned to one HTML element so scripts can find it.
-⁷² touchstart event — a browser event fired when a finger first touches the screen.
-⁷³ TouchList — the list of all fingers currently touching the screen in a touch event.
-⁷⁴ clientY — the vertical position of a pointer/touch relative to the top of the viewport.
-⁷⁵ passive listener — a listener option telling the browser the handler will not block scrolling, allowing faster scrolling.
-⁷⁶ preventDefault() — a JavaScript method that cancels the browser's default action for an event.
-⁷⁷ toFixed() — a JavaScript number method that formats a number with a fixed number of decimal places.
-⁷⁸ classList — the JavaScript API used to add or remove CSS classes on an element.
-⁷⁹ function — a named block of JavaScript code that can be called repeatedly.
-⁸⁰ setTimeout() — a JavaScript timer function that runs a callback after a number of milliseconds.
-⁸¹ location.reload() — a browser API call that reloads the current page from the server/cache.
-⁸² install event — a service worker lifecycle event fired when the worker is first installing.
-⁸³ skipWaiting() — a service worker method that activates a new worker immediately instead of waiting for open tabs.
-⁸⁴ event.waitUntil() — a service worker method that extends the event's lifetime until a promise finishes.
-⁸⁵ Cache Storage API — the browser API (caches) that stores network responses for offline/controlled use.
-⁸⁶ Promise.all() — a JavaScript method that waits for multiple promises to finish and returns all their results.
-⁸⁷ clients.claim() — a service worker call that takes control of open pages immediately.
-⁸⁸ clients.matchAll() — a service worker API that returns all controlled pages/windows.
-⁸⁹ postMessage() — a JavaScript API that sends a message between a worker and a page.
-⁹⁰ GET request — the HTTP method used to retrieve a resource without changing data.
-⁹¹ respondWith() — a fetch event method that supplies the response the worker wants the browser to use.
-⁹² cache option — the fetch() option that controls how HTTP caching is used for a request.
-⁹³ workflow — a GitHub Actions automation definition stored as a YAML file in .github/workflows.
-⁹⁴ workflow triggers — the on: section of a workflow that says which events start it.
-⁹⁵ branch — a named line of development in Git; main is the default branch here.
-⁹⁶ workflow_dispatch — a GitHub Actions event that lets a workflow be started by hand from the Actions tab.
-⁹⁷ workflow permissions — YAML settings that grant the workflow's token specific repository rights.
-⁹⁸ OIDC token — a short-lived OpenID Connect identity token GitHub uses to prove a workflow's identity to Pages.
-⁹⁹ concurrency — a workflow key that limits runs sharing the same group so only one runs at a time.
-¹⁰⁰ job — a group of steps that run on one runner in GitHub Actions.
-¹⁰¹ runner — the fresh virtual machine GitHub Actions uses to run a job.
-¹⁰² environment — a named deployment target that can hold protection rules and secrets.
-¹⁰³ step — one individual task inside a GitHub Actions job.
-¹⁰⁴ checkout — the action that downloads the repository contents into the runner workspace.
-¹⁰⁵ cache-busting — changing a URL's version query so browsers fetch fresh files instead of cached ones.
-¹⁰⁶ .nojekyll — an empty marker file that tells GitHub Pages not to run the Jekyll site builder.
-¹⁰⁷ commit SHA — the unique hash identifier Git assigns to each commit.
-¹⁰⁸ sed — a Unix stream editor used here to find and replace text in files from a script.
-¹⁰⁹ artifact — a packaged set of files uploaded from a workflow run and later downloaded by another step.
+³¹ :hover — a CSS pseudo-class that applies styles only while the pointer or finger is over an element.
+³² defer — a <script> attribute that delays the script until the HTML has finished parsing.
+³³ IIFE — an immediately-invoked function expression: a function that runs as soon as it is defined.
+³⁴ service worker — a background script that can intercept network requests and manage caches for the site.
+³⁵ promise chain — a chain of .then() callbacks that run in order once earlier asynchronous work finishes.
 -->
 <html lang="en">  <!-- "Root" element¹ of the page; lang="en" tells browsers and screen readers the content is English. -->
 <head>  <!-- Opens the head section² and holds metadata and links that are not drawn on the page. -->

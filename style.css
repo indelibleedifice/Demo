@@ -1,3 +1,40 @@
+/* DEMO LEGEND — superscript numbers in this file's comments map to these terms:
+   ⁶ viewport — the visible area of the page inside the browser window; the viewport meta tag tells mobile browsers how to scale it.
+   ³¹ :hover — a CSS pseudo-class that applies styles only while the pointer or finger is over an element.
+   ³⁶ @font-face — a CSS rule that defines a custom font by name and source file.
+   ³⁷ CSS custom property — a reusable variable declared in CSS with --name and read later with var().
+   ³⁸ box-sizing: border-box — a sizing model where padding and border are included inside the element's width and height.
+   ³⁹ declaration block — the { ... } section of a CSS rule that contains property: value declarations.
+   ⁴⁰ flex container — an element with display:flex that lays out its children using the flexbox model.
+   ⁴¹ linear-gradient() — a CSS function that creates a smooth color transition along a straight line.
+   ⁴² animation property — the CSS shorthand that attaches a @keyframes animation to an element.
+   ⁴³ @keyframes — a CSS rule that defines the step-by-step positions of an animation.
+   ⁴⁴ mask-image — a CSS property that uses a gradient to fade parts of an element in and out.
+   ⁴⁵ vendor prefix — a browser-specific property name like -webkit-mask-image that older WebKit browsers require.
+   ⁴⁶ rem — a CSS length unit equal to the root element's font size.
+   ⁴⁷ user-select — a CSS property that controls whether text can be selected by the user.
+   ⁴⁸ transform — a CSS property that moves, rotates, scales or skews an element.
+   ⁴⁹ text-shadow — a CSS property that adds one or more shadows behind text.
+   ⁵⁰ transition — a CSS property that smoothly animates changes between style states over a duration.
+   ⁵¹ cubic-bezier() — a CSS easing function that defines a custom speed curve for transitions and animations.
+   ⁵² clamp() — a CSS function that keeps a value between a minimum and maximum while scaling with a preferred value.
+   ⁵³ translateY — a transform function that moves an element vertically by a given distance.
+   ⁵⁴ rotate() — a transform function that spins an element around its origin by a given angle.
+   ⁵⁵ scale() — a transform function that resizes an element by a multiplier.
+   ⁵⁶ aspect-ratio — a CSS property that keeps width and height in a fixed ratio.
+   ⁵⁷ border-radius — a CSS property that rounds the corners of an element.
+   ⁵⁸ radial-gradient() — a CSS function that creates a circular or elliptical color gradient.
+   ⁵⁹ box-shadow — a CSS property that draws outer or inner shadows around an element.
+   ⁶⁰ @media — a CSS rule that applies styles only when conditions like screen size or user preferences match.
+   ⁶¹ prefers-reduced-motion — a user preference media feature that requests less animation and motion.
+   ⁶² position: fixed — a CSS positioning mode that anchors an element to the viewport instead of the document flow.
+   ⁶³ translate() — a transform function that shifts an element by horizontal and vertical offsets.
+   ⁶⁴ opacity — a CSS property controlling an element's transparency from 0 (invisible) to 1 (solid).
+   ⁶⁵ transparent — a color/state meaning fully see-through, usually the same as alpha 0.
+   ⁶⁶ will-change — a CSS hint telling the browser an element will animate so it can prepare a separate GPU layer.
+   ⁶⁷ ::after — a CSS pseudo-element that inserts generated content after an element's content.
+   ⁶⁸ content — a CSS property used with pseudo-elements to supply the generated text or empty string.
+*/
 @font-face {  /* Starts the @font-face³⁶ rule that declares a downloadable custom typeface. */
   font-family: 'Mozugushi';  /* Names this font family "Mozugushi" so other rules can reference it. */
   src: url('fonts/mozugushi.ttf?v=0') format('truetype');  /* Points the font at the local TTF file (the ?v=0 query busts the cache). */

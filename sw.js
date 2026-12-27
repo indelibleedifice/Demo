@@ -1,3 +1,17 @@
+/* DEMO LEGEND — superscript numbers in this file's comments map to these terms:
+   ³⁵ promise chain — a chain of .then() callbacks that run in order once earlier asynchronous work finishes.
+   ⁸² install event — a service worker lifecycle event fired when the worker is first installing.
+   ⁸³ skipWaiting() — a service worker method that activates a new worker immediately instead of waiting for open tabs.
+   ⁸⁴ event.waitUntil() — a service worker method that extends the event's lifetime until a promise finishes.
+   ⁸⁵ Cache Storage API — the browser API (caches) that stores network responses for offline/controlled use.
+   ⁸⁶ Promise.all() — a JavaScript method that waits for multiple promises to finish and returns all their results.
+   ⁸⁷ clients.claim() — a service worker call that takes control of open pages immediately.
+   ⁸⁸ clients.matchAll() — a service worker API that returns all controlled pages/windows.
+   ⁸⁹ postMessage() — a JavaScript API that sends a message between a worker and a page.
+   ⁹⁰ GET request — the HTTP method used to retrieve a resource without changing data.
+   ⁹¹ respondWith() — a fetch event method that supplies the response the worker wants the browser to use.
+   ⁹² cache option — the fetch() option that controls how HTTP caching is used for a request.
+*/
 self.addEventListener('install', function () {  // Registers a listener for the service worker's install event⁸².
   self.skipWaiting();  // Calls skipWaiting()⁸³, which forces this new worker to activate immediately without waiting for old tabs to close.
 });  // Closes the install handler.
