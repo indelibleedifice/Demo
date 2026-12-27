@@ -1,0 +1,62 @@
+<!-- Declares the document as HTML5 so the browser uses standards mode. -->
+<!doctype html>
+<!-- Opens the root element and sets the page language to English for screen readers. -->
+<html lang="en">
+<!-- Opens the head block, which holds metadata that links to the stylesheet below. -->
+<head>
+<!-- Sets UTF-8 so every text character, including the smiley markup, decodes correctly. -->
+<meta charset="utf-8">
+<!-- Tells mobile browsers to use the device width and start at 1x zoom, matching the responsive CSS rules. -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- Sets the tab title, which is the only text the head contributes to the visible page. -->
+<title>I love you</title>
+<!-- Links style.css so every class named in the body picks up the rules defined there. -->
+<link rel="stylesheet" href="style.css">
+<!-- Closes the head block; everything after this point is painted on the page. -->
+</head>
+<!-- Opens the body element that the stylesheet centers and colors. -->
+<body>
+<!-- Declares the full-screen red wash whose bleedDown animation is defined in style.css. -->
+<div class="bleed"></div>
+<!-- Wraps the headline and the face so the stylesheet can stack them in one centered column. -->
+<main class="stage">
+<!-- Names the headline and gives it an accessible label that reads the whole phrase while the spans below stay one letter each. -->
+<h1 class="love" aria-label="I love you">
+<!-- Holds the first letter, sets its --i index to 0 for the jiggle delay, and shows the capital I. -->
+<span style="--i:0">I</span>
+<!-- Adds a space span with index 1 so the jiggle rhythm skips where the word gap is. -->
+<span class="gap" style="--i:1">&nbsp;</span>
+<!-- Holds the letter l, sets its index to 2, and lets the nth-child rotation in style.css pick its angle. -->
+<span style="--i:2">l</span>
+<!-- Holds the letter o, sets its index to 3, and continues the independent jiggle timing. -->
+<span style="--i:3">o</span>
+<!-- Holds the letter v, sets its index to 4, and keeps the word spaced the same as the first one. -->
+<span style="--i:4">v</span>
+<!-- Holds the letter e, sets its index to 5, and finishes the word love before the next gap. -->
+<span style="--i:5">e</span>
+<!-- Adds the second word gap with index 6 so the three words stay evenly spaced. -->
+<span class="gap" style="--i:6">&nbsp;</span>
+<!-- Holds the letter y, sets its index to 7, and starts the last word. -->
+<span style="--i:7">y</span>
+<!-- Holds the letter o, sets its index to 8, and inherits the shared letter rule from style.css. -->
+<span style="--i:8">o</span>
+<!-- Holds the letter u, sets its index to 9, and ends the phrase as the last animated span. -->
+<span style="--i:9">u</span>
+<!-- Closes the headline after all ten letter and gap spans. -->
+</h1>
+<!-- Builds the smiley out of three CSS-styled spans that style.css shapes into eyes and a mouth. -->
+<div class="face" aria-hidden="true">
+<!-- Creates the left eye, positioned by the .eye-l modifier in style.css. -->
+<span class="eye eye-l"></span>
+<!-- Creates the right eye, positioned by the .eye-r modifier in style.css. -->
+<span class="eye eye-r"></span>
+<!-- Creates the mouth, which the .mouth rule curves with a bottom border radius. -->
+<span class="mouth"></span>
+<!-- Closes the face container so the three spans stay inside its circular yellow disc. -->
+</div>
+<!-- Closes the centered column so the layout has a single wrapper around both pieces. -->
+</main>
+<!-- Closes the body after all painted content. -->
+</body>
+<!-- Closes the root element and ends the document. -->
+</html>
