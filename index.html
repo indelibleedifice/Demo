@@ -3,11 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate, max-age=0">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
 <title>I love you</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=0">
 </head>
 <body>
 <div class="ptr" id="ptr" aria-hidden="true"><span class="ptr-ring"></span></div>
@@ -38,6 +41,19 @@
     <span class="mouth"></span>
   </div>
 </main>
-<script src="js/ptr.js" defer></script>
+<script src="js/ptr.js?v=0" defer></script>
+<script>
+(function () {
+  if (!('serviceWorker' in navigator)) return;
+  navigator.serviceWorker.register('sw.js?v=0', { updateViaCache: 'none' }).then(function (reg) {
+    reg.update();
+  }).catch(function () {});
+  if (navigator.serviceWorker.controller) {
+    navigator.serviceWorker.addEventListener('message', function (e) {
+      if (e.data === 'nuked') location.reload();
+    });
+  }
+})();
+</script>
 </body>
 </html>
