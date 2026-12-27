@@ -12,7 +12,7 @@ body {
   align-items: center;
   justify-content: center;
   overflow: hidden;
-  font-family: 'Roboto', system-ui, sans-serif;
+  font-family: Georgia, 'Times New Roman', serif;
   background: linear-gradient(150deg, #1b0010, #4a0024 28%, #ff1f4b 55%, #5b0026 78%, #12000a);
   background-size: 240% 240%;
   animation: gradShift 14s ease-in-out infinite alternate;
@@ -26,41 +26,38 @@ body {
   position: fixed;
   inset: 0;
   z-index: 0;
-  display: flex;
-  justify-content: space-between;
-  gap: 2vw;
-  padding: 0 2vw;
   pointer-events: none;
   overflow: hidden;
 }
-.bg-col {
-  flex: 1;
-  overflow: hidden;
-  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 88%, transparent);
-  mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 88%, transparent);
-}
-.bg-run {
+.lane {
+  position: absolute;
+  inset: 0;
   display: flex;
   flex-direction: column;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 10%, #000 90%, transparent);
+  mask-image: linear-gradient(to bottom, transparent, #000 10%, #000 90%, transparent);
+}
+.half {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
   font-family: 'Mozugushi', serif;
-  font-size: clamp(2.6rem, 7.5vw, 6.5rem);
-  line-height: 1.05;
-  color: rgba(255, 240, 244, .3);
+  color: rgba(255, 240, 244, .28);
   text-shadow: 0 0 22px rgba(255, 31, 75, .35);
-  animation: runDown 38s linear infinite;
+  animation: runDown linear infinite;
   will-change: transform;
 }
-.bg-run span {
+.half span {
   display: block;
-  width: 11em;
-  word-break: break-word;
-  padding-bottom: 1.2em;
+  white-space: nowrap;
+  line-height: 1.35;
+  font-size: clamp(2.4rem, 8vw, 7rem);
 }
-.c1 .bg-run { animation-duration: 44s; }
-.c2 .bg-run { animation-duration: 31s; animation-delay: -12s; color: rgba(255, 210, 220, .24); }
-.c3 .bg-run { animation-duration: 52s; animation-delay: -27s; }
-.c4 .bg-run { animation-duration: 36s; animation-delay: -8s; color: rgba(255, 220, 228, .27); }
-.c5 .bg-run { animation-duration: 47s; animation-delay: -19s; }
+.l1 .half { animation-duration: 46s; }
+.l2 .half { animation-duration: 33s; animation-delay: -14s; color: rgba(255, 210, 220, .2); font-size: .9em; }
+.l3 .half { animation-duration: 58s; animation-delay: -30s; color: rgba(255, 220, 228, .24); }
 @keyframes runDown {
   from { transform: translateY(-50%); }
   to { transform: translateY(0); }
@@ -92,8 +89,8 @@ body {
 }
 .love {
   display: flex;
-  font-family: 'Roboto', system-ui, sans-serif;
-  font-weight: 500;
+  font-family: Georgia, 'Times New Roman', serif;
+  font-weight: 400;
   font-size: clamp(3rem, 13vw, 10rem);
   line-height: 1;
   letter-spacing: .01em;
