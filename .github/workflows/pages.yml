@@ -1,40 +1,40 @@
-name: Deploy Demo  # Name of the workflow shown in the Actions tab.
+name: Deploy Demo  # Name of the YAML workflow⁹³ shown in the Actions tab.
 
-on:  # Starts the event triggers that make this workflow run.
+on:  # Starts the event triggers⁹⁴ that make this workflow run.
   push:  # Trigger section for pushes to the repository.
-    branches: [main]  # Runs on pushes to the main branch only.
-  workflow_dispatch:  # Allows starting this workflow manually from the Actions tab.
+    branches: [main]  # Runs on pushes to the main branch⁹⁵ only.
+  workflow_dispatch:  # Allows starting this workflow manually from the Actions tab using workflow_dispatch⁹⁶.
 
-permissions:  # Begins the permissions block for the workflow token.
+permissions:  # Begins the permissions block⁹⁷ for the workflow token.
   contents: read  # Allows reading the repository contents for checkout.
   pages: write  # Allows writing to GitHub Pages.
-  id-token: write  # Allows minting an OIDC token for Pages deployment.
+  id-token: write  # Allows minting an OIDC token⁹⁸ for Pages deployment.
 
-concurrency:  # Begins the concurrency control block.
+concurrency:  # Begins the concurrency control block⁹⁹.
   group: pages  # Names the concurrency group so only one Pages deploy runs at a time.
   cancel-in-progress: true  # Cancels an in-progress deploy when a newer run starts.
 
-jobs:  # Begins the jobs section.
+jobs:  # Begins the jobs section¹⁰⁰.
   deploy:  # Defines the single deploy job.
-    runs-on: ubuntu-latest  # Runs the job on the latest Ubuntu runner.
-    environment:  # Attaches the job to the GitHub Pages environment.
+    runs-on: ubuntu-latest  # Runs the job on the latest Ubuntu runner¹⁰¹.
+    environment:  # Attaches the job to the GitHub Pages environment¹⁰².
       name: github-pages  # Sets the environment name required by GitHub Pages.
       url: ${{ steps.deployment.outputs.page_url }}  # Records the deployed page URL from the deployment step output.
-    steps:  # Begins the list of steps in the deploy job.
-      - name: Checkout  # Names the first step that checks out the repository.
+    steps:  # Begins the list of steps¹⁰³ in the deploy job.
+      - name: Checkout  # Names the first step that checks out the repository¹⁰⁴.
         uses: actions/checkout@v4  # Uses the official checkout action at version 4.
-      - name: Stamp build id into asset URLs and nuke caches  # Names the step that stamps cache-busting versions and clears caches.
+      - name: Stamp build id into asset URLs and nuke caches  # Names the step that stamps cache-busting¹⁰⁵ versions and clears caches.
         run: |  # Starts a multi-line shell script for this step.
-          touch .nojekyll  # Creates the .nojekyll marker file so Pages skips Jekyll.
-          VER="${GITHUB_SHA::8}"  # Stores the first eight characters of the commit SHA as the cache-busting version.
-          sed -i "s/?v=[0-9A-Za-z_-]*/?v=${VER}/g" index.html style.css  # Rewrites every ?v= query string in index.html and style.css to the commit version.
+          touch .nojekyll  # Creates the .nojekyll¹⁰⁶ marker file so Pages skips Jekyll.
+          VER="${GITHUB_SHA::8}"  # Stores the first eight characters of the commit SHA¹⁰⁷ as the cache-busting version.
+          sed -i "s/?v=[0-9A-Za-z_-]*/?v=${VER}/g" index.html style.css  # Uses sed¹⁰⁸ to rewrite every ?v= query string in index.html and style.css to the commit version.
           sed -i "s/sw.js?v=[0-9A-Za-z_-]*/sw.js?v=${VER}/g" index.html  # Rewrites the service worker URL's version query in index.html to the commit version.
       - name: Configure Pages  # Names the step that configures GitHub Pages.
         uses: actions/configure-pages@v5  # Uses the official configure-pages action at version 5.
       - name: Upload artifact  # Names the step that uploads the site files as a Pages artifact.
         uses: actions/upload-pages-artifact@v3  # Uses the official upload-pages-artifact action at version 3.
         with:  # Begins the inputs for the upload step.
-          path: .  # Uploads the repository root as the artifact content.
+          path: .  # Uploads the repository root as the artifact¹⁰⁹ content.
       - name: Deploy to GitHub Pages  # Names the final step that deploys to GitHub Pages.
         id: deployment  # Gives the deploy step the id deployment so its outputs can be referenced.
         uses: actions/deploy-pages@v4  # Uses the official deploy-pages action at version 4.

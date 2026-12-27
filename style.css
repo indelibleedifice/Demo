@@ -1,23 +1,23 @@
-@font-face {  /* Starts the @font-face rule that declares a downloadable custom typeface. */
+@font-face {  /* Starts the @font-face³⁶ rule that declares a downloadable custom typeface. */
   font-family: 'Mozugushi';  /* Names this font family "Mozugushi" so other rules can reference it. */
   src: url('fonts/mozugushi.ttf?v=0') format('truetype');  /* Points the font at the local TTF file (the ?v=0 query busts the cache). */
   font-display: swap;  /* Lets text render immediately in a fallback font while the custom font loads. */
 }  /* Closes the @font-face rule. */
-:root { --red: #ff1f4b; }  /* Defines a global custom property --red holding the signature pink-red color. */
-* { margin: 0; padding: 0; box-sizing: border-box; }  /* Resets every element's margin and padding and switches widths/heights to border-box sizing. */
-body {  /* Styles the page body element and starts its declaration block. */
+:root { --red: #ff1f4b; }  /* Defines a global custom property --red³⁷ holding the signature pink-red color. */
+* { margin: 0; padding: 0; box-sizing: border-box; }  /* Resets every element's margin and padding and switches widths/heights to border-box³⁸ sizing. */
+body {  /* Styles the page body element and starts its declaration block³⁹. */
   position: relative;  /* Makes the body a positioning context for absolutely positioned children. */
   min-height: 100vh;  /* Ensures the body is at least as tall as the viewport. */
-  display: flex;  /* Turns the body into a flex container for centering its child. */
+  display: flex;  /* Turns the body into a flex container⁴⁰ for centering its child. */
   align-items: center;  /* Vertically centers the flex children. */
   justify-content: center;  /* Horizontally centers the flex children. */
   overflow: hidden;  /* Hides anything that overflows the viewport to stop scrollbars. */
   font-family: Georgia, 'Times New Roman', serif;  /* Sets the default text font to Georgia with serif fallbacks. */
-  background: linear-gradient(150deg, #1b0010, #4a0024 28%, #ff1f4b 55%, #5b0026 78%, #12000a);  /* Paints a multi-stop diagonal red gradient behind everything. */
+  background: linear-gradient(150deg, #1b0010, #4a0024 28%, #ff1f4b 55%, #5b0026 78%, #12000a);  /* Paints a multi-stop diagonal red linear-gradient⁴¹ behind everything. */
   background-size: 240% 240%;  /* Makes the gradient twice the viewport size so it can pan without showing edges. */
-  animation: gradShift 14s ease-in-out infinite alternate;  /* Runs the gradShift animation continuously back and forth on the background. */
+  animation: gradShift 14s ease-in-out infinite alternate;  /* Runs the gradShift animation⁴² continuously back and forth on the background. */
 }  /* Closes the body rule. */
-@keyframes gradShift {  /* Begins the gradShift keyframes used by the body animation. */
+@keyframes gradShift {  /* Begins the gradShift keyframes⁴³ used by the body animation. */
   from { background-position: 0% 0%; }  /* At the start of the loop the gradient sits at its top-left position. */
   to { background-position: 100% 100%; }  /* At the end of the loop the gradient shifts to its bottom-right position. */
 }  /* Closes the gradShift keyframes. */
@@ -35,7 +35,7 @@ body {  /* Styles the page body element and starts its declaration block. */
   display: flex;  /* Makes the lane a flex container for its two halves. */
   flex-direction: column;  /* Stacks the two halves vertically in a column. */
   overflow: hidden;  /* Hides overflow so text slides past the edge cleanly. */
-  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 10%, #000 90%, transparent);  /* WebKit mask fades the lane's top and bottom edges to transparent. */
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 10%, #000 90%, transparent);  /* WebKit-prefixed⁴⁵ mask-image⁴⁴ fades the lane's top and bottom edges to transparent. */
   mask-image: linear-gradient(to bottom, transparent, #000 10%, #000 90%, transparent);  /* Standard mask-image does the same fade for non-WebKit browsers. */
 }  /* Closes the .lane rule. */
 .half {  /* Starts the .half rule for one duplicate chunk of scrolling text. */
@@ -53,7 +53,7 @@ body {  /* Styles the page body element and starts its declaration block. */
   display: block;  /* Makes each span a block so it occupies its own row. */
   white-space: nowrap;  /* Prevents the words from wrapping onto a second line. */
   line-height: 1.35;  /* Sets comfortable line spacing between stacked phrases. */
-  font-size: clamp(2.4rem, 8vw, 7rem);  /* Scales the text size with the viewport using clamp(min, preferred, max). */
+  font-size: clamp(2.4rem, 8vw, 7rem);  /* Scales the text size with the viewport using clamp()⁵²min, preferred, max). */
 }  /* Closes the .half span rule. */
 .l1 .half { animation-duration: 46s; }  /* Lane 1 halves take 46 seconds per loop, the slow base speed. */
 .l2 .half { animation-duration: 33s; animation-delay: -14s; color: rgba(255, 210, 220, .2); font-size: .9em; }  /* Lane 2 runs faster (33s), starts 14s in via negative delay, is dimmer and slightly smaller. */
@@ -91,29 +91,29 @@ body {  /* Styles the page body element and starts its declaration block. */
   display: flex;  /* Lays the letter spans out horizontally in a row. */
   font-family: Georgia, 'Times New Roman', serif;  /* Uses Georgia with serif fallbacks for a classic look. */
   font-weight: 400;  /* Sets the headline to normal (non-bold) weight. */
-  font-size: clamp(3rem, 13vw, 10rem);  /* Scales the headline font size responsively between 3rem and 10rem. */
+  font-size: clamp(3rem, 13vw, 10rem);  /* Scales the headline font size responsively between 3rem and 10rem⁴⁶. */
   line-height: 1;  /* Sets line-height to 1 so letters sit tightly together. */
   letter-spacing: .01em;  /* Adds a tiny bit of tracking between letters. */
-  user-select: none;  /* Prevents users from selecting the headline text. */
+  user-select: none;  /* Prevents users from selecting⁴⁷ the headline text. */
 }  /* Closes the .love rule. */
 .love span {  /* Starts the .love span rule that styles each letter. */
-  display: inline-block;  /* Lets transforms (jiggle) apply to each inline span. */
+  display: inline-block;  /* Lets transforms⁴⁸ (jiggle) apply to each inline span. */
   color: #fff6f8;  /* Colors each letter a warm off-white. */
-  text-shadow: 0 4px 18px rgba(40, 0, 12, .55), 0 0 22px rgba(255, 31, 75, .55);  /* Applies two shadows: a dark drop shadow and a red glow. */
+  text-shadow: 0 4px 18px rgba(40, 0, 12, .55), 0 0 22px rgba(255, 31, 75, .55);  /* Applies two shadows⁴⁹: a dark drop shadow and a red glow. */
   animation: jiggle 1.5s ease-in-out infinite;  /* Attaches the looping jiggle animation with shared timing. */
   animation-delay: calc(var(--i) * -0.13s);  /* Staggers each letter's animation using its inline --i index. */
-  transition: transform .35s cubic-bezier(.3, 1.4, .5, 1), color .35s, text-shadow .35s;  /* Smooths hover changes to transform, color and shadow over .35s with a springy curve. */
+  transition: transform .35s cubic-bezier(.3, 1.4, .5, 1), color .35s, text-shadow .35s;  /* Smooths hover³¹ changes via transition⁵⁰ to transform, color and shadow over .35s with a springy cubic-bezier⁵¹ curve. */
 }  /* Closes the .love span rule. */
 .love span:nth-child(odd) { --tilt: -7deg; }  /* Odd-positioned letters get a --tilt of -7 degrees for alternating sway. */
 .love span:nth-child(even) { --tilt: 7deg; }  /* Even-positioned letters get a --tilt of +7 degrees. */
 .love .gap { color: transparent; text-shadow: none; animation: none; }  /* Gap spans become invisible and skip animation so they only reserve space. */
 @keyframes jiggle {  /* Begins the jiggle keyframes used by each letter. */
   0%, 100% { transform: translateY(0) rotate(0deg); }  /* At 0% and 100% the letter is back at rest. */
-  25% { transform: translateY(-14%) rotate(var(--tilt)) scale(1.06); }  /* At 25% it hops up, tilts using --tilt, and scales slightly larger. */
+  25% { transform: translateY(-14%) rotate(var(--tilt)) scale(1.06); }  /* At 25% it hops up with translateY⁵³, rotates⁵⁴ using --tilt, and scales⁵⁵ slightly larger. */
   50% { transform: translateY(0) rotate(0deg) scale(.98); }  /* At 50% it is back down but slightly squashed. */
   75% { transform: translateY(8%) rotate(calc(var(--tilt) * -.6)); }  /* At 75% it dips a little and tilts the opposite direction. */
 }  /* Closes the jiggle keyframes. */
-.love span:not(.gap):hover {  /* Starts the hover rule for any letter that is not a gap. */
+.love span:not(.gap):hover {  /* Starts the hover³¹ rule for any letter that is not a gap. */
   color: var(--red);  /* On hover the letter switches to the --red color. */
   text-shadow: 0 0 26px var(--red), 0 0 60px rgba(255, 31, 75, .6);  /* The hovered letter gains a stronger red glow spread. */
   transform: translateY(-12%) scale(1.22) rotate(0deg);  /* The hovered letter lifts, grows and straightens its rotation. */
@@ -121,10 +121,10 @@ body {  /* Styles the page body element and starts its declaration block. */
 .face {  /* Starts the .face rule for the glowing circular face. */
   position: relative;  /* Positions the face relative to its normal flow spot. */
   width: clamp(150px, 34vw, 260px);  /* Scales the face size responsively between 150px and 260px. */
-  aspect-ratio: 1;  /* Keeps the face a perfect square (1:1 aspect ratio). */
-  border-radius: 50%;  /* Rounds the square into a circle with a 50% border radius. */
-  background: radial-gradient(circle at 35% 30%, #ffe066, #ffc21a 55%, #e09600 100%);  /* Fills the face with a yellow radial gradient lit from the upper left. */
-  box-shadow: 0 0 40px rgba(255, 194, 26, .35), inset 0 -10px 24px rgba(140, 80, 0, .35);  /* Adds an outer yellow halo and an inset shadow along the bottom for depth. */
+  aspect-ratio: 1;  /* Keeps the face a perfect square (1:1 aspect-ratio⁵⁶). */
+  border-radius: 50%;  /* Rounds the square into a circle with a 50% border-radius⁵⁷. */
+  background: radial-gradient(circle at 35% 30%, #ffe066, #ffc21a 55%, #e09600 100%);  /* Fills the face with a yellow radial-gradient⁵⁸ lit from the upper left. */
+  box-shadow: 0 0 40px rgba(255, 194, 26, .35), inset 0 -10px 24px rgba(140, 80, 0, .35);  /* Adds an outer yellow halo (box-shadow)⁵⁹ and an inset shadow along the bottom for depth. */
   animation: faceBob 2.2s ease-in-out infinite;  /* Runs the gentle faceBob animation forever every 2.2 seconds. */
   transition: transform .4s cubic-bezier(.3, 1.5, .5, 1);  /* Smooths transform changes (hover) over .4s with a bouncy curve. */
 }  /* Closes the .face rule. */
@@ -161,23 +161,23 @@ body {  /* Styles the page body element and starts its declaration block. */
   0%, 92%, 100% { transform: scaleY(1); }  /* Eyes stay fully open for most of the cycle (0% to 92% and back to 100%). */
   95% { transform: scaleY(.08); }  /* At 95% the eyes squash down to 8% height to look like a blink. */
 }  /* Closes the blink keyframes. */
-@media (prefers-reduced-motion: reduce) {  /* Media query targeting users who prefer reduced motion. */
+@media (prefers-reduced-motion: reduce) {  /* Media query⁶⁰ targeting users who prefer reduced motion⁶¹. */
   *, *::before, *::after { animation: none !important; transition: none !important; }  /* Disables all animations and transitions for those users. */
 }  /* Closes the reduced-motion media query. */
 
 .ptr {  /* Starts the .ptr rule for the pull indicator ring. */
-  position: fixed;  /* Fixes the indicator relative to the viewport. */
+  position: fixed;  /* Fixes the indicator relative to the viewport⁶ using position:fixed⁶². */
   top: 0;  /* Anchors it to the top edge of the viewport. */
   left: 50%;  /* Centers it horizontally at 50% left. */
   z-index: 5;  /* Keeps it above all other layers with z-index 5. */
   width: 40px;  /* Sets the indicator's width to 40px. */
   height: 40px;  /* Sets the indicator's height to 40px. */
   margin-top: -46px;  /* Pulls it up off-screen by 46px until pulled. */
-  transform: translate(-50%, -44px) rotate(0deg);  /* Centers and hides it above the screen with translate and zero rotation. */
-  opacity: 0;  /* Starts completely transparent. */
+  transform: translate(-50%, -44px) rotate(0deg);  /* Centers and hides it above the screen with translate()⁶³ and zero rotation. */
+  opacity: 0;  /* Starts completely transparent⁶⁵ with opacity⁶⁴ 0. */
   pointer-events: none;  /* Prevents the indicator from blocking taps on the page. */
   transition: transform .45s cubic-bezier(.3, 1.4, .5, 1), opacity .3s;  /* Animates movement and opacity with a springy curve and .3s fade. */
-  will-change: transform;  /* Hints the browser to use a separate compositing layer for smooth motion. */
+  will-change: transform;  /* Hints the browser to use a separate compositing layer for smooth motion via will-change⁶⁶. */
 }  /* Closes the .ptr rule. */
 .ptr.visible { opacity: calc(.25 + var(--p, 0) * .75); transition: opacity .1s; }  /* When .visible is added its opacity scales with the --p progress variable. */
 .ptr-ring {  /* Starts the .ptr-ring rule for the spinner ring inside the indicator. */
@@ -189,8 +189,8 @@ body {  /* Styles the page body element and starts its declaration block. */
   border-top-color: #fff6f8;  /* Highlights the top of the ring in bright white. */
   box-shadow: 0 0 18px rgba(255, 31, 75, .55);  /* Adds a soft red outer glow around the ring. */
 }  /* Closes the .ptr-ring rule. */
-.ptr::after {  /* Starts the .ptr::after rule for the small center dot. */
-  content: '';  /* Generates an empty pseudo-element to draw the dot. */
+.ptr::after {  /* Starts the .ptr::after⁶⁷ rule for the small center dot. */
+  content: '';  /* Generates an empty pseudo-element with content⁶⁸ to draw the dot. */
   position: absolute;  /* Positions the dot absolutely inside the indicator. */
   left: 50%;  /* Places the dot 50% from the left. */
   top: 50%;  /* Places the dot 50% from the top. */

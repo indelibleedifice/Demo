@@ -1,26 +1,138 @@
-<!doctype html>  <!-- Declares this file as an HTML5 document so the browser uses standards mode. -->
-<html lang="en">  <!-- Root element of the page; lang="en" tells browsers and screen readers the content is English. -->
-<head>  <!-- Opens the head section, which holds metadata and links that are not drawn on the page. -->
-<meta charset="utf-8">  <!-- Sets UTF-8 text encoding so the letters and symbols render correctly. -->
-<meta name="viewport" content="width=device-width, initial-scale=1">  <!-- Tells mobile browsers to size the page to the device width instead of zooming out. -->
-<meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate, max-age=0">  <!-- Asks the browser not to cache this page (HTTP/1.1 cache control). -->
-<meta http-equiv="Pragma" content="no-cache">  <!-- Older no-cache instruction kept for legacy browsers. -->
-<meta http-equiv="Expires" content="0">  <!-- Marks the response as already expired so it is refetched. -->
-<title>I love you</title>  <!-- Sets the browser tab title to "I love you". -->
-<link rel="stylesheet" href="style.css?v=0">  <!-- Loads style.css; the ?v=0 query string changes the URL so cached CSS is bypassed. -->
-</head>  <!-- Closes the head and ends the metadata section. -->
-<body>  <!-- Opens the body, where all visible elements live; its look comes from style.css. -->
-<div class="ptr" id="ptr" aria-hidden="true"><span class="ptr-ring"></span></div>  <!-- Creates the hidden pull-to-refresh ring container that ptr.js moves and shows; aria-hidden hides it from screen readers. -->
-<div class="bg-stream" aria-hidden="true">  <!-- Starts the fixed background layer holding the three scrolling text lanes; aria-hidden marks it purely decorative. -->
-<div class="lane l1"><div class="bg-run half"><span>I love you</span><span>I love you</span><span>I love you</span><span>I love you</span><span>I love you</span><span>I love you</span><span>I love you</span><span>I love you</span><span>I love you</span><span>I love you</span></div><div class="bg-run half"><span>I love you</span><span>I love you</span><span>I love you</span><span>I love you</span><span>I love you</span><span>I love you</span><span>I love you</span><span>I love you</span><span>I love you</span><span>I love you</span></div></div>  <!-- Lane 1: two identical .bg-run halves stacked so runDown can loop seamlessly while style.css sets its speed. -->
+<!doctype html>  <!-- Says this file is an HTML5 document so the browser treats it as such. -->
+<!--
+DEMO LEGEND — superscript numbers in comments map to these terms:
+¹ Root element — the top-level <html> element that contains every other element on the page.
+² head section — the <head> block that holds metadata, links and the title without drawing them on the page.
+³ UTF-8 — the character encoding standard used so letters, symbols and emoji render correctly.
+⁴ response — the packet of data a server (or browser cache) sends back for a request.
+⁵ refetched — downloaded again from the network instead of being reused from a cached copy.
+⁶ viewport — the visible area of the page inside the browser window; the viewport meta tag tells mobile browsers how to scale it.
+⁷ HTTP cache — copies of files a browser or proxy keeps so it can reuse them without downloading again.
+⁸ legacy browsers — older browser versions that need fallback instructions like Pragma to behave correctly.
+⁹ <title> element — the HTML element that sets the text shown in the browser tab.
+¹⁰ <link> element — the HTML tag that loads an external resource such as a CSS stylesheet.
+¹¹ style.css — the stylesheet file that contains all the CSS rules for this demo.
+¹² ?v=0 — a cache-busting query string added to a file URL; changing it makes the browser download a fresh copy.
+¹³ query string — the part of a URL after a ? that passes extra parameters, like ?v=0.
+¹⁴ body — the <body> element that holds everything visible on the page.
+¹⁵ ring container — the .ptr div that wraps the pull-to-refresh ring indicator.
+¹⁶ ptr.js — the JavaScript file that runs the pull-to-refresh gesture logic.
+¹⁷ aria-hidden — an accessibility attribute that hides an element from screen readers.
+¹⁸ Lane 1 — the first .lane layer of scrolling background text.
+¹⁹ .bg-run — the class on each duplicated block of scrolling text used for a seamless loop.
+²⁰ runDown — the @keyframes animation that scrolls the background text lanes downward.
+²¹ z-index — the CSS property that sets stacking order; larger values draw on top of smaller ones.
+²² aria-label — an accessibility attribute that gives an element a text name for screen readers.
+²³ assistive tech — tools like screen readers that help people access the page content.
+²⁴ --i:0 — an inline CSS custom property giving each letter its numeric animation index.
+²⁵ animation index — the per-letter number (0–9) stored in --i and used to stagger animation delays.
+²⁶ headline-element — the <h1> element that contains the "I love you" text.
+²⁷ accessibility-tree — the structured version of the page that assistive technologies read.
+²⁸ .eye — the shared CSS class rule for both eye elements.
+²⁹ .eye-l — the CSS class rule that positions the left eye.
+³⁰ .eye-r — the CSS class rule that positions the right eye and delays its blink.
+³¹ viewport — the visible area of the page inside the browser window; the viewport meta tag tells mobile browsers how to scale it.
+³² HTTP cache — copies of files a browser or proxy keeps so it can reuse them without downloading again.
+³³ legacy browsers — older browser versions that need fallback instructions like Pragma to behave correctly.
+³⁴ <title> element — the HTML element that sets the text shown in the browser tab.
+³⁵ <link> element — the HTML tag that loads an external resource such as a CSS stylesheet.
+³⁶ :hover — a CSS pseudo-class that applies styles only while the pointer or finger is over an element.
+³⁷ defer — a <script> attribute that delays the script until the HTML has finished parsing.
+³⁸ IIFE — an immediately-invoked function expression: a function that runs as soon as it is defined.
+³⁹ service worker — a background script that can intercept network requests and manage caches for the site.
+⁴⁰ promise chain — a chain of .then() callbacks that run in order once earlier asynchronous work finishes.
+⁴¹ @font-face — a CSS rule that defines a custom font by name and source file.
+⁴² CSS custom property — a reusable variable declared in CSS with --name and read later with var().
+⁴³ box-sizing: border-box — a sizing model where padding and border are included inside the element's width and height.
+⁴⁴ declaration block — the { ... } section of a CSS rule that contains property: value declarations.
+⁴⁵ flex container — an element with display:flex that lays out its children using the flexbox model.
+⁴⁶ linear-gradient() — a CSS function that creates a smooth color transition along a straight line.
+⁴⁷ animation property — the CSS shorthand that attaches a @keyframes animation to an element.
+⁴⁸ @keyframes — a CSS rule that defines the step-by-step positions of an animation.
+⁴⁹ mask-image — a CSS property that uses a gradient to fade parts of an element in and out.
+⁵⁰ vendor prefix — a browser-specific property name like -webkit-mask-image that older WebKit browsers require.
+⁵¹ cubic-bezier() — a CSS easing function that defines a custom speed curve for transitions and animations.
+⁵² clamp() — a CSS function that keeps a value between a minimum and maximum while scaling with a preferred value.
+⁵³ translateY — a transform function that moves an element vertically by a given distance.
+⁵⁴ rotate() — a transform function that spins an element around its origin by a given angle.
+⁵⁵ scale() — a transform function that resizes an element by a multiplier.
+⁵⁶ aspect-ratio — a CSS property that keeps width and height in a fixed ratio.
+⁵⁷ border-radius — a CSS property that rounds the corners of an element.
+⁵⁸ radial-gradient() — a CSS function that creates a circular or elliptical color gradient.
+⁵⁹ box-shadow — a CSS property that draws outer or inner shadows around an element.
+⁶⁰ @media — a CSS rule that applies styles only when conditions like screen size or user preferences match.
+⁶¹ prefers-reduced-motion — a user preference media feature that requests less animation and motion.
+⁶² position: fixed — a CSS positioning mode that anchors an element to the viewport instead of the document flow.
+⁶³ translate() — a transform function that shifts an element by horizontal and vertical offsets.
+⁶⁴ opacity — a CSS property controlling an element's transparency from 0 (invisible) to 1 (solid).
+⁶⁵ transparent — a color/state meaning fully see-through, usually the same as alpha 0.
+⁶⁶ will-change — a CSS hint telling the browser an element will animate so it can prepare a separate GPU layer.
+⁶⁷ ::after — a CSS pseudo-element that inserts generated content after an element's content.
+⁶⁸ content — a CSS property used with pseudo-elements to supply the generated text or empty string.
+⁶⁹ global scope — the outer JavaScript scope where variables are visible to every script running on the page.
+⁷⁰ DOM element — one object in the Document Object Model tree that represents an HTML tag.
+⁷¹ id attribute — a unique name assigned to one HTML element so scripts can find it.
+⁷² touchstart event — a browser event fired when a finger first touches the screen.
+⁷³ TouchList — the list of all fingers currently touching the screen in a touch event.
+⁷⁴ clientY — the vertical position of a pointer/touch relative to the top of the viewport.
+⁷⁵ passive listener — a listener option telling the browser the handler will not block scrolling, allowing faster scrolling.
+⁷⁶ preventDefault() — a JavaScript method that cancels the browser's default action for an event.
+⁷⁷ toFixed() — a JavaScript number method that formats a number with a fixed number of decimal places.
+⁷⁸ classList — the JavaScript API used to add or remove CSS classes on an element.
+⁷⁹ function — a named block of JavaScript code that can be called repeatedly.
+⁸⁰ setTimeout() — a JavaScript timer function that runs a callback after a number of milliseconds.
+⁸¹ location.reload() — a browser API call that reloads the current page from the server/cache.
+⁸² install event — a service worker lifecycle event fired when the worker is first installing.
+⁸³ skipWaiting() — a service worker method that activates a new worker immediately instead of waiting for open tabs.
+⁸⁴ event.waitUntil() — a service worker method that extends the event's lifetime until a promise finishes.
+⁸⁵ Cache Storage API — the browser API (caches) that stores network responses for offline/controlled use.
+⁸⁶ Promise.all() — a JavaScript method that waits for multiple promises to finish and returns all their results.
+⁸⁷ clients.claim() — a service worker call that takes control of open pages immediately.
+⁸⁸ clients.matchAll() — a service worker API that returns all controlled pages/windows.
+⁸⁹ postMessage() — a JavaScript API that sends a message between a worker and a page.
+⁹⁰ GET request — the HTTP method used to retrieve a resource without changing data.
+⁹¹ respondWith() — a fetch event method that supplies the response the worker wants the browser to use.
+⁹² cache option — the fetch() option that controls how HTTP caching is used for a request.
+⁹³ workflow — a GitHub Actions automation definition stored as a YAML file in .github/workflows.
+⁹⁴ workflow triggers — the on: section of a workflow that says which events start it.
+⁹⁵ branch — a named line of development in Git; main is the default branch here.
+⁹⁶ workflow_dispatch — a GitHub Actions event that lets a workflow be started by hand from the Actions tab.
+⁹⁷ workflow permissions — YAML settings that grant the workflow's token specific repository rights.
+⁹⁸ OIDC token — a short-lived OpenID Connect identity token GitHub uses to prove a workflow's identity to Pages.
+⁹⁹ concurrency — a workflow key that limits runs sharing the same group so only one runs at a time.
+¹⁰⁰ job — a group of steps that run on one runner in GitHub Actions.
+¹⁰¹ runner — the fresh virtual machine GitHub Actions uses to run a job.
+¹⁰² environment — a named deployment target that can hold protection rules and secrets.
+¹⁰³ step — one individual task inside a GitHub Actions job.
+¹⁰⁴ checkout — the action that downloads the repository contents into the runner workspace.
+¹⁰⁵ cache-busting — changing a URL's version query so browsers fetch fresh files instead of cached ones.
+¹⁰⁶ .nojekyll — an empty marker file that tells GitHub Pages not to run the Jekyll site builder.
+¹⁰⁷ commit SHA — the unique hash identifier Git assigns to each commit.
+¹⁰⁸ sed — a Unix stream editor used here to find and replace text in files from a script.
+¹⁰⁹ artifact — a packaged set of files uploaded from a workflow run and later downloaded by another step.
+-->
+<html lang="en">  <!-- "Root" element¹ of the page; lang="en" tells browsers and screen readers the content is English. -->
+<head>  <!-- Opens the head section² and holds metadata and links that are not drawn on the page. -->
+<meta charset="utf-8">  <!-- Sets the text standard to UTF-8³ text encoding so the letters and symbols render correctly. -->
+<meta name="viewport" content="width=device-width, initial-scale=1">  <!-- Tells mobile browsers to size the page to the device width⁶ instead of zooming out. -->
+<meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate, max-age=0">  <!-- Tells the browser not to cache⁷ this page (HTTP/1.1 cache control). -->
+<meta http-equiv="Pragma" content="no-cache">  <!-- Older no-cache instruction kept for legacy browsers⁸, makes it support older versions of browsers on older devices, firmware, etc. -->
+<meta http-equiv="Expires" content="0">  <!-- Marks the response⁴ as already expired so it is refetched⁵. -->
+<title>I love you</title>  <!-- Sets the browser tab title⁹ to "I love you". -->
+<link rel="stylesheet" href="style.css?v=0">  <!-- Loads¹⁰ style.css¹¹; the ?v=0¹² query string¹³ changes the URL so cached CSS is bypassed. -->
+</head>  <!-- Closes head and declares the end of the metadata section. -->
+<body>  <!-- Opens the body¹⁴, where all visible elements live; its look comes from style.css. -->
+<div class="ptr" id="ptr" aria-hidden="true"><span class="ptr-ring"></span></div>  <!-- Draws the hidden pull-to-refresh ring container¹⁵ that ptr.js¹⁶ moves and shows when activated with a single-finger pull (ptr.js lines 7–28) ; aria-hidden¹⁷ hides it from screen readers. -->
+<div class="bg-stream" aria-hidden="true">  <!-- Calls the fixed background layer holding the three scrolling text lanes; aria-hidden marks it purely decorative. -->
+<div class="lane l1"><div class="bg-run half"><span>I love you</span><span>I love you</span><span>I love you</span><span>I love you</span><span>I love you</span><span>I love you</span><span>I love you</span><span>I love you</span><span>I love you</span><span>I love you</span></div><div class="bg-run half"><span>I love you</span><span>I love you</span><span>I love you</span><span>I love you</span><span>I love you</span><span>I love you</span><span>I love you</span><span>I love you</span><span>I love you</span><span>I love you</span></div></div>  <!-- Lane 1¹⁸: two identical .bg-run¹⁹ halves stacked so runDown²⁰ can loop seamlessly while style.css sets its speed. -->
 <div class="lane l2"><div class="bg-run half"><span>I love you</span><span>I love you</span><span>I love you</span><span>I love you</span><span>I love you</span><span>I love you</span><span>I love you</span><span>I love you</span><span>I love you</span><span>I love you</span></div><div class="bg-run half"><span>I love you</span><span>I love you</span><span>I love you</span><span>I love you</span><span>I love you</span><span>I love you</span><span>I love you</span><span>I love you</span><span>I love you</span><span>I love you</span></div></div>  <!-- Lane 2: another pair of matching halves for a faster, dimmer middle lane. -->
 <div class="lane l3"><div class="bg-run half"><span>I love you</span><span>I love you</span><span>I love you</span><span>I love you</span><span>I love you</span><span>I love you</span><span>I love you</span><span>I love you</span><span>I love you</span><span>I love you</span></div><div class="bg-run half"><span>I love you</span><span>I love you</span><span>I love you</span><span>I love you</span><span>I love you</span><span>I love you</span><span>I love you</span><span>I love you</span><span>I love you</span><span>I love you</span></div></div>  <!-- Lane 3: a third pair of matching halves for the slowest, largest background lane. -->
 </div>  <!-- Closes the .bg-stream background wrapper. -->
-<div class="bleed"></div>  <!-- Empty element that style.css turns into the pulsing red gradient "bleed" overlay. -->
-<main class="stage">  <!-- Opens the centered main content area that stacks above both background layers via z-index. -->
-  <h1 class="love" aria-label="I love you">  <!-- The page headline; aria-label gives assistive tech the whole phrase instead of ten separate letters. -->
-    <span style="--i:0">I</span>  <!-- First letter, wrapped in its own span so CSS can animate it and offset it with --i:0. -->
-    <span class="gap" style="--i:1">&nbsp;</span>  <!-- Non-breaking space styled as an invisible gap and given animation index 1. -->
+<div class="bleed"></div>  <!-- "Shell" element that style.css turns into the pulsing red gradient "bleed" overlay. -->
+<main class="stage">  <!-- Opens the centered main content area that stacks above both background layers via z-index²¹. -->
+  <h1 class="love" aria-label="I love you">  <!-- The page headline; aria-label²² gives assistive tech²³ the whole phrase instead of ten separate letters. -->
+    <span style="--i:0">I</span>  <!-- First letter, wrapped in its own span so CSS can animate it and offset it with --i:0²⁴ was. -->
+    <span class="gap" style="--i:1">&nbsp;</span>  <!-- A partition of styled as an invisible gap and given animation index²⁵ 1. -->
     <span style="--i:2">l</span>  <!-- The letter "l" with animation index 2. -->
     <span style="--i:3">o</span>  <!-- The letter "o" with animation index 3. -->
     <span style="--i:4">v</span>  <!-- The letter "v" with animation index 4. -->
@@ -29,19 +141,19 @@
     <span style="--i:7">y</span>  <!-- The letter "y" with animation index 7. -->
     <span style="--i:8">o</span>  <!-- The letter "o" with animation index 8. -->
     <span style="--i:9">u</span>  <!-- The letter "u" with animation index 9. -->
-  </h1>  <!-- Closes the headline element. -->
-  <div class="face" aria-hidden="true">  <!-- Starts the decorative golden face; aria-hidden keeps it out of the accessibility tree. -->
-    <span class="eye eye-l"></span>  <!-- Left eye element, positioned by the .eye and .eye-l rules in style.css. -->
-    <span class="eye eye-r"></span>  <!-- Right eye element; .eye-r shifts it right and adds a tiny blink delay. -->
-    <span class="mouth"></span>  <!-- Mouth element styled as a half-circle border that widens when the face is hovered. -->
+  </h1>  <!-- Closes the headline-element²⁶. -->
+  <div class="face" aria-hidden="true">  <!-- Starts the decorative golden face; aria-hidden keeps it out of the accessibility-tree²⁷. -->
+    <span class="eye eye-l"></span>  <!-- Left eye element, positioned by the .eye²⁸ rule (style.css lines 131–139) and the .eye-l²⁹ rule (style.css line 140) in style.css. -->
+    <span class="eye eye-r"></span>  <!-- Right eye element; .eye-r³⁰ shifts it right and adds a tiny blink delay. -->
+    <span class="mouth"></span>  <!-- Mouth element styled as a half-circle border that widens when the face is hovered³¹. -->
   </div>  <!-- Closes the face container. -->
 </main>  <!-- Closes the main content area. -->
-<script src="js/ptr.js?v=0" defer></script>  <!-- Loads ptr.js after the HTML is parsed (defer); ?v=0 bypasses cached copies of the script. -->
+<script src="js/ptr.js?v=0" defer></script>  <!-- Loads ptr.js after the HTML is parsed (defer³²); ?v=0 bypasses cached copies of the script. -->
 <!-- Opens the inline script that registers the service worker. -->
 <script>
-(function () {  // Starts an immediately-invoked function expression (IIFE) to keep these variables private.
+(function () {  // Starts an immediately-invoked function expression (IIFE)³³ to keep these variables private.
   if (!('serviceWorker' in navigator)) return;  // Stops early if the browser does not support service workers.
-  navigator.serviceWorker.register('sw.js?v=0', { updateViaCache: 'none' }).then(function (reg) {  // Registers sw.js as the service worker with update caching disabled and begins a promise chain.
+  navigator.serviceWorker.register('sw.js?v=0', { updateViaCache: 'none' }).then(function (reg) {  // Registers sw.js as the service worker³⁴ with update caching disabled and begins a promise chain³⁵.
     reg.update();  // Asks the browser to check for a newer service worker immediately.
   }).catch(function () {});  // Catches any registration error silently so the page still works without the worker.
   if (navigator.serviceWorker.controller) {  // Checks whether a service worker is already controlling this page.
