@@ -1,3 +1,8 @@
+# Header block for Cloudflare Pages: comments explain each line below.
+# 1) The path pattern: "/*" applies the following headers to every URL on the site.
+# 2) Cache-Control: tells browsers and CDNs never to store, cache, or reuse this response without revalidation.
+# 3) Pragma: the legacy HTTP/1.0 version of the no-cache instruction.
+# 4) Expires: marks the response as already expired so it is always refetched.
 /*
   Cache-Control: no-store, no-cache, must-revalidate, max-age=0
   Pragma: no-cache
