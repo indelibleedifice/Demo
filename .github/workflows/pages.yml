@@ -53,6 +53,8 @@ jobs:  # Begins the jobs section¹⁰⁰.
         uses: actions/upload-pages-artifact@v3  # Uses the official upload-pages-artifact action at version 3.
         with:  # Begins the inputs for the upload step.
           path: .  # Uploads the repository root as the artifact¹⁰⁹ content.
+      - name: Wait for artifact to settle  # Brief pause so Pages artifact metadata is visible before deploy.
+        run: sleep 5
       - name: Deploy to GitHub Pages  # Names the final step that deploys to GitHub Pages.
         id: deployment  # Gives the deploy step the id deployment so its outputs can be referenced.
         uses: actions/deploy-pages@v4  # Uses the official deploy-pages action at version 4.
